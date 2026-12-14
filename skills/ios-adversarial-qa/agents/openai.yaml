@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS Adversarial QA"
+  short_description: "Dogfood and pressure-test an iOS app, then deliver an interactive HTML report"
+  default_prompt: "Use $ios-adversarial-qa on this iOS app: check prerequisites and ask before installing anything missing, dogfood and pressure-test the running app, and deliver an interactive HTML report for review."

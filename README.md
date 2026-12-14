@@ -54,6 +54,7 @@ npx skills@latest add fr13dman/skills --skill code-atlas -a codex -g -y
 | Skill | What it does | Install |
 | --- | --- | --- |
 | [`code-atlas`](./skills/code-atlas/) | Maps an unfamiliar codebase through verified architecture, design patterns, diagrams, entity glossaries, real use-case traces, and security and performance analysis. | `npx skills@latest add fr13dman/skills --skill code-atlas` |
+| [`ios-adversarial-qa`](./skills/ios-adversarial-qa/) | Dogfoods and pressure-tests an iOS or iPad app, asks before installing missing prerequisites, and delivers an interactive HTML report. | `npx skills@latest add fr13dman/skills --skill ios-adversarial-qa` |
 
 ### Code Atlas
 
@@ -76,6 +77,23 @@ Walk me through this repository's architecture and trace three important use cas
 ```
 
 Agents that support explicit invocation may expose it as `$code-atlas` in Codex or `/code-atlas` in Claude Code.
+
+### iOS Adversarial QA
+
+`ios-adversarial-qa` drives an installed iOS or iPad app on a simulator, records runtime findings, and writes an interactive HTML report for review. It:
+
+- Checks Node.js, `agent-device`, Xcode, Python 3, and the companion skills `accessibility-engineering` and `mobile-ios-design`
+- Asks for confirmation before installing any missing library, skill, or optional MCP server
+- Walks first launch, navigation, sheets, and primary controls, then pressures Dynamic Type, appearance, persistence, and iPad layout
+- Delivers `dogfood-output/report.html` with severity filters, search, evidence viewing, phases, coverage, and recommended actions
+
+Example request:
+
+```text
+Dogfood this iOS app and pressure-test the main flows. Show me the HTML report when you are done.
+```
+
+Agents that support explicit invocation may expose it as `$ios-adversarial-qa` in Codex or `/ios-adversarial-qa` in Claude Code.
 
 ## Manage installed skills
 
@@ -100,13 +118,25 @@ npx skills@latest remove code-atlas
 ├── assets/
 │   └── agent-skills-hero.png
 ├── skills/
-│   └── code-atlas/
+│   ├── code-atlas/
+│   │   ├── SKILL.md
+│   │   ├── agents/
+│   │   │   └── openai.yaml
+│   │   └── references/
+│   │       ├── source-links.md
+│   │       └── visuals.md
+│   └── ios-adversarial-qa/
 │       ├── SKILL.md
 │       ├── agents/
 │       │   └── openai.yaml
-│       └── references/
-│           ├── source-links.md
-│           └── visuals.md
+│       ├── references/
+│       │   ├── commands.md
+│       │   ├── prerequisites.md
+│       │   └── report-html.md
+│       └── scripts/
+│           ├── build-report.py
+│           ├── check-prereqs.py
+│           └── install-prereqs.py
 ├── LICENSE
 └── README.md
 ```
